@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Кошелёк Грин">
+<meta name="theme-color" content="#0D0F0E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%230D0F0E'/><polygon points='12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5' fill='%2321A038'/><polygon points='12,7 16.5,9.5 16.5,14.5 12,17 7.5,14.5 7.5,9.5' fill='%23FFFFFF'/><circle cx='12' cy='12' r='2' fill='%2314532D'/></svg>">
+<title>Кошелёк Грин</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%;background:#000;color:#ECF2EE;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font-family:inherit;color:inherit}
+button{border:none;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+:root{--bg:#0D0F0E;--surface:#181A19;--text:#ECF2EE;--safe-top:env(safe-area-inset-top,47px);--safe-bottom:env(safe-area-inset-bottom,34px)}
+body.light{--bg:#F5F7F5;--surface:#FFF;--text:#14181A}
+body.light,body.light .device-frame,body.light #accountPage{background:var(--bg);color:var(--text)}
+body.light .surface-card,body.light .acc-card{background:var(--surface)}
+body.light .card-heading,body.light .acc-h2{color:var(--text)}
+.device-frame{width:100%;min-height:100dvh;margin:0 auto;position:relative;background:#0D0F0E;display:flex;flex-direction:column}
+@media(min-width:481px){body{background:radial-gradient(circle at 50% 15%,#161E1A 0%,#070808 100%);padding:20px 0}.device-frame{width:402px;height:874px;min-height:874px;max-height:874px;border-radius:55px;border:4px solid #1C1E1D;overflow:hidden;box-shadow:0 0 0 1px #2E3230,0 40px 100px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.04)}}
+.hero-mesh-bg{position:absolute;top:0;left:0;right:0;height:440px;pointer-events:none;z-index:0;overflow:hidden;background:radial-gradient(ellipse 46% 34% at 12% 16%,rgba(12,108,124,.94) 0%,rgba(8,68,86,.50) 46%,transparent 76%),radial-gradient(ellipse 54% 40% at 82% 14%,rgba(56,166,24,.96) 0%,rgba(30,106,16,.55) 44%,transparent 76%),radial-gradient(ellipse 58% 42% at 46% 42%,rgba(44,150,54,.92) 0%,rgba(24,90,32,.50) 46%,transparent 78%),radial-gradient(ellipse 50% 38% at 90% 52%,rgba(24,112,58,.86) 0%,rgba(12,62,34,.44) 48%,transparent 78%),radial-gradient(ellipse 62% 44% at 22% 70%,rgba(18,64,36,.88) 0%,rgba(10,38,22,.45) 50%,transparent 80%),linear-gradient(168deg,#0A3A3E 0%,#0E4A3E 20%,#14602E 42%,#123A24 64%,#0C1613 84%,#0D0F0E 100%)}
+.hero-mesh-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(13,15,14,0) 0%,rgba(13,15,14,.06) 46%,rgba(13,15,14,.74) 82%,#0D0F0E 100%)}
+.top-header{position:relative;z-index:10;padding-top:calc(var(--safe-top) - 4px);padding-left:16px;padding-right:16px;padding-bottom:8px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.glass-circle{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.11);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:.5px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;transition:transform .16s ease,background-color .16s ease}
+.glass-circle:active{transform:scale(.93);background:rgba(255,255,255,.19)}
+.frozen-indicator{display:none;position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#F59E0B;border:1.5px solid #0D0F0E}
+.frozen-indicator.active{display:block}
+.search-box{flex:1;min-width:0;height:42px;border-radius:13px;background:rgba(255,255,255,.11);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:.5px solid rgba(255,255,255,.14);padding:0 13px;display:flex;align-items:center;gap:8px}
+.search-box input{width:100%;min-width:0;border:none;background:transparent;outline:none;font-size:15.5px;color:#ECF2EE}
+.search-box input::placeholder{color:rgba(236,242,238,.55)}
+.clear-query-btn{display:none;font-size:14px;color:rgba(236,242,238,.65);padding:4px}
+.clear-query-btn.visible{display:inline-flex}
+.scroll-area{position:relative;z-index:5;flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:calc(var(--safe-bottom) + 88px)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+
+/* БАЛАНС: КОМПАКТНЫЙ */
+.balance-section{padding:0 16px 12px}
+.balance-top-line{display:flex;align-items:center;gap:8px}
+.balance-label{font-size:12.5px;font-weight:400;color:rgba(236,242,238,.52);letter-spacing:.003em}
+.frozen-chip{display:none;padding:3px 9px;border-radius:999px;background:rgba(245,158,11,.18);color:#FCD34D;font-size:11px;font-weight:500}
+.frozen-chip.visible{display:inline-block}
+.balance-row{margin-top:1px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.balance-btn{display:inline-flex;align-items:baseline;text-align:left;transition:opacity .16s ease}
+.balance-btn:active{opacity:.7}
+.balance-amount{
+font-size:29px;line-height:1.04;letter-spacing:-.032em;white-space:nowrap;
+font-weight:500;font-variant-numeric:tabular-nums;
+display:inline-flex;align-items:baseline;
+}
+.balance-int{font-weight:500;color:#FFFFFF}
+.balance-dec{font-weight:400;color:rgba(236,242,238,.42);letter-spacing:-.018em}
+.balance-chevron{margin-left:8px;font-size:20px;line-height:1;font-weight:300;color:rgba(236,242,238,.42);transform:translateY(1px)}
+.balance-controls{display:flex;align-items:center;gap:2px}
+.icon-action-btn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(236,242,238,.86);transition:background-color .16s ease,transform .16s ease}
+.icon-action-btn:active{background:rgba(255,255,255,.12);transform:scale(.9)}
+
+.carousel-wrap{padding-left:16px;padding-bottom:14px;display:flex;align-items:stretch;gap:10px}
+.left-stack{width:56px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;flex-shrink:0}
+.stack-btn{width:56px;height:62px;border-radius:18px;background:rgba(255,255,255,.11);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:.5px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;color:#ECF2EE;transition:transform .16s ease,background-color .16s ease}
+.stack-btn:active{transform:scale(.93);background:rgba(255,255,255,.19)}
+.cards-row{display:flex;gap:10px;overflow-x:auto;padding-right:16px;flex:1}
+.glass-tile{height:134px;border-radius:20px;padding:13px 14px;background:rgba(255,255,255,.11);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:.5px solid rgba(255,255,255,.14);display:flex;flex-direction:column;justify-content:space-between;flex-shrink:0;text-align:left;transition:transform .16s ease,background-color .16s ease}
+.glass-tile:active{transform:scale(.97);background:rgba(255,255,255,.17)}
+.tile-account{width:158px}.tile-bonus{width:144px}.tile-savings{width:144px}
+.card-emblem{width:30px;height:19px;border-radius:5px;background:linear-gradient(135deg,#4AD8B8 0%,#24A85B 55%,#124A38 100%);display:inline-flex;align-items:flex-end;padding:3px}
+.card-emblem span{width:6px;height:4px;border-radius:1px;background:rgba(255,255,255,.88)}
+.tile-last4{font-size:13px;color:rgba(236,242,238,.56);margin-top:6px}
+.tile-value{font-size:17px;line-height:1.2;font-weight:500;color:#FFF;white-space:nowrap;letter-spacing:-.01em}
+.tile-sub{font-size:13px;line-height:1.25;color:rgba(236,242,238,.56);margin-top:2px}
+.green-badge-icon{width:26px;height:26px;border-radius:50%;background:#21A038;display:flex;align-items:center;justify-content:center;color:#FFF}
+
+.surface-card{background:#181A19;border-radius:22px;padding:17px 16px;margin:0 12px 12px}
+.card-head-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.card-head-title-btn{display:inline-flex;align-items:center;gap:7px;min-height:32px}
+.card-heading{margin:0;font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.018em;color:#EEF2F0}
+.link-accent{font-size:15px;font-weight:500;color:#2D8A46;padding:6px 6px;min-height:32px;display:inline-flex;align-items:center}
+.link-accent:active{opacity:.7}
+
+.history-list{display:flex;flex-direction:column}
+.history-list.collapsed{display:none}
+.history-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.055);text-align:left;transition:opacity .16s ease;min-height:56px}
+.history-item:last-child{border-bottom:none;padding-bottom:3px}
+.history-item:active{opacity:.7}
+.history-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.avatar-circle{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;font-weight:600}
+.avatar-yellow-shield{background:#FFDD2D}
+.avatar-dark-arrow{background:#2C2E2D;color:#FFF}
+.avatar-neutral{background:#252827;color:#ECF2EE}
+.history-meta{min-width:0;flex:1}
+.history-title{font-size:16px;font-weight:500;color:#EAEFED;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;letter-spacing:-.008em}
+.history-sub{font-size:13.5px;color:rgba(236,242,238,.48);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.history-sum{font-size:16px;font-weight:500;white-space:nowrap;flex-shrink:0;letter-spacing:-.008em}
+.sum-plus{color:#2D8A46}.sum-minus{color:#DCE3DF}
+
+.transfer-bar-btn{margin-top:12px;width:100%;border-radius:17px;background:#222524;padding:6px 6px 6px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;min-height:52px;transition:background-color .16s ease,transform .16s ease}
+.transfer-bar-btn:active{background:#292D2B;transform:scale(.99)}
+.transfer-bar-text{font-size:15px;color:#E5EAE7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.transfer-arrow-box{width:46px;height:40px;border-radius:13px;background:#21A038;display:flex;align-items:center;justify-content:center;color:#FFF;flex-shrink:0}
+.contacts-strip{margin-top:16px;display:flex;gap:12px;overflow-x:auto}
+.contact-btn{width:66px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:7px;transition:transform .16s ease}
+.contact-btn:active{transform:scale(.93)}
+.contact-square{width:60px;height:60px;border-radius:18px;background:#242726;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;color:#ECF2EE}
+.contact-square-blue{background:linear-gradient(145deg,#2B56C5 0%,#1D3E94 100%);color:#FFF;font-size:22px;font-weight:600;overflow:visible}
+.contact-count-badge{position:absolute;right:-3px;bottom:-3px;width:21px;height:21px;border-radius:50%;background:#E85D26;color:#FFF;font-size:11.5px;font-weight:600;display:flex;align-items:center;justify-content:center;border:2px solid #181A19}
+.contact-label{font-size:12px;line-height:1.2;color:#D8DFDB;text-align:center;font-weight:500}
+
+.tiles-row{display:flex;gap:10px;overflow-x:auto}
+.expense-box{width:144px;height:142px;border-radius:18px;background:#222423;padding:13px;display:flex;flex-direction:column;justify-content:space-between;flex-shrink:0;text-align:left;transition:transform .16s ease}
+.expense-box:active{transform:scale(.97)}
+.expense-badge{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.expense-num{font-size:17px;font-weight:600;color:#E4EAE6;letter-spacing:-.01em}
+.expense-desc{font-size:12.5px;line-height:1.28;color:#8C928E;margin-top:3px}
+.service-box{width:144px;height:104px;border-radius:18px;background:#222423;padding:13px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;flex-shrink:0;transition:transform .16s ease}
+.service-box:active{transform:scale(.97)}
+.service-title{font-size:15px;font-weight:500;color:#E4EAE6}
+
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(16,18,17,.94);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border-top:.5px solid rgba(255,255,255,.08);padding:8px 8px var(--safe-bottom)}
+@media(min-width:481px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:394px;bottom:4px;border-radius:0 0 51px 51px}}
+.nav-tabs{display:flex;align-items:center;justify-content:space-around;height:52px}
+.nav-btn{width:72px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:rgba(255,255,255,.46);transition:color .16s ease}
+.nav-btn.active{color:#2D8A46}
+.nav-text{font-size:11.5px;font-weight:500;line-height:1;letter-spacing:.002em}
+.home-indicator{width:140px;height:5px;border-radius:999px;background:rgba(255,255,255,.82);margin:6px auto 0;pointer-events:none}
+
+.page-title-wrap{padding:0 16px 12px}
+.page-title-wrap h1{margin:0;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.progress-rail{width:100%;height:8px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;margin:14px 0}
+.progress-bar{height:100%;border-radius:999px;background:#21A038;transition:width .25s ease}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.action-primary{width:100%;padding:14px 16px;border-radius:14px;background:#21A038;color:#FFF;font-size:15px;font-weight:500;text-align:center;min-height:48px;transition:opacity .16s ease}
+.action-primary:active{opacity:.82}
+.action-secondary{width:100%;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.10);color:#ECF2EE;font-size:15px;font-weight:500;text-align:center;min-height:48px}
+.action-danger{width:100%;padding:14px 16px;border-radius:14px;background:rgba(239,68,68,.16);color:#F87171;font-size:15px;font-weight:500;text-align:center;min-height:48px}
+
+#accountPage{position:fixed;inset:0;z-index:50;background:#080A09;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;transform:translateX(100%) scale(.98);opacity:0;visibility:hidden;transition:transform .62s cubic-bezier(.16,1,.3,1),opacity .42s ease,visibility .62s;will-change:transform,opacity}
+#accountPage.open{transform:translateX(0) scale(1);opacity:1;visibility:visible}
+#accountPage .account-content{transform:translateX(24px);opacity:0;transition:transform .62s cubic-bezier(.16,1,.3,1) .06s,opacity .42s ease .06s}
+#accountPage.open .account-content{transform:translateX(0);opacity:1}
+#accountPage:not(.open) .account-summary,#accountPage:not(.open) .acc-card{opacity:0;transform:translateY(14px)}
+#accountPage.open .account-summary,#accountPage.open .acc-card{opacity:1;transform:translateY(0)}
+#accountPage .account-summary{transition:transform .62s cubic-bezier(.16,1,.3,1) .10s,opacity .42s ease .10s}
+#accountPage .acc-card{transition:transform .62s cubic-bezier(.16,1,.3,1) .14s,opacity .42s ease .14s}
+@media(min-width:481px){#accountPage{width:402px;height:874px;margin:20px auto;border-radius:55px;border:4px solid #1C1E1D}}
+.account-bg{position:absolute;top:0;left:0;right:0;height:400px;pointer-events:none;z-index:0;overflow:hidden;background:radial-gradient(ellipse 60% 40% at 20% 18%,rgba(22,88,46,.55) 0%,rgba(12,50,26,.25) 55%,transparent 80%),linear-gradient(160deg,#0A120D 0%,#0E1D13 28%,#0A110D 55%,#080A09 100%)}
+.account-bg::before{content:"";position:absolute;top:-110px;left:-80px;width:560px;height:260px;transform:rotate(32deg);pointer-events:none;background:linear-gradient(90deg,transparent 0%,rgba(26,92,44,.10) 18%,rgba(70,190,96,.30) 30%,rgba(24,86,42,.06) 41%,transparent 52%);filter:blur(3px)}
+.account-bg::after{content:"";position:absolute;top:18px;left:-120px;width:600px;height:300px;transform:rotate(32deg);pointer-events:none;background:linear-gradient(90deg,transparent 0%,rgba(30,104,50,.08) 22%,rgba(96,214,118,.34) 34%,rgba(20,72,36,.05) 46%,transparent 58%);filter:blur(2px)}
+.accent-ray{position:absolute;top:120px;left:-140px;width:620px;height:210px;transform:rotate(32deg);pointer-events:none;background:linear-gradient(90deg,transparent 0%,rgba(110,230,130,.10) 26%,rgba(150,255,170,.26) 38%,transparent 54%);filter:blur(4px)}
+.accent-ray2{position:absolute;top:250px;left:-150px;width:640px;height:240px;transform:rotate(32deg);pointer-events:none;background:linear-gradient(90deg,transparent 0%,rgba(40,140,64,.08) 24%,rgba(80,196,104,.20) 36%,transparent 55%);filter:blur(5px)}
+.bottom-fade{position:absolute;left:0;right:0;bottom:0;height:170px;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,9,0) 0%,#080A09 100%)}
+
+.account-content{position:relative;z-index:2;padding-bottom:calc(var(--safe-bottom) + 24px)}
+.account-nav-bar{position:sticky;top:0;z-index:10;padding-top:calc(var(--safe-top) - 2px);padding-left:12px;padding-right:14px;padding-bottom:8px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(8,12,9,.78) 0%,rgba(8,12,9,0) 100%)}
+.back-btn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#FFF}
+.back-btn:active{background:rgba(255,255,255,.12);transform:scale(.92)}
+.account-summary{padding:4px 18px 18px}
+.account-caption{font-size:13px;color:rgba(232,240,235,.52)}
+.account-balance-text{margin-top:6px;font-size:29px;line-height:1.05;font-weight:500;letter-spacing:-.032em;color:#F3F7F5;display:inline-block;font-variant-numeric:tabular-nums}
+.account-dec-line{margin-top:6px;font-size:14px;color:rgba(243,247,245,.86)}
+.pills-scroll{margin-top:18px;display:flex;align-items:center;gap:9px;overflow-x:auto}
+.pill-btn{height:42px;border-radius:14px;background:rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 15px;font-size:15px;font-weight:500;color:#F0F5F2;white-space:nowrap;flex-shrink:0}
+.pill-btn:active{transform:scale(.96);background:rgba(255,255,255,.14)}
+.pill-plus{width:42px;padding:0;font-size:21px}
+.pill-card-badge{background:linear-gradient(135deg,rgba(33,160,56,.22) 0%,rgba(255,255,255,.08) 100%);border:1px solid rgba(45,138,70,.28)}
+.quick-actions-3{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.quick-action-tile{height:90px;border-radius:20px;background:rgba(34,37,36,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#EEF3F0;font-size:13px;font-weight:500}
+.quick-action-tile:active{transform:scale(.96);background:#2A2E2C}
+.acc-card{background:#181A19;border-radius:22px;padding:18px;margin:0 12px 12px}
+.acc-h2{margin:0;font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.018em;color:#F0F4F2}
+.acc-muted-p{margin:7px 0 0;font-size:14.5px;line-height:1.4;color:rgba(236,242,238,.52)}
+.acc-row-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;text-align:left;border-bottom:1px solid rgba(255,255,255,.06);min-height:54px}
+.acc-row-btn:last-child{border-bottom:none;padding-bottom:3px}
+.acc-row-btn:active{opacity:.7}
+.acc-row-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
+.acc-row-ico{width:30px;height:30px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:rgba(236,242,238,.56);position:relative}
+.acc-row-main{font-size:16px;font-weight:500;color:#ECF2EE;display:block}
+.acc-row-hint{font-size:13.5px;color:rgba(236,242,238,.48);margin-top:3px;display:block}
+.acc-pill-wide{margin-top:16px;width:100%;height:50px;border-radius:15px;background:#262928;color:#EEF3F0;font-size:15.5px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.acc-pill-wide:active{background:#2F3331}
+.acc-circle-btn{width:36px;height:36px;border-radius:50%;background:#252827;display:flex;align-items:center;justify-content:center;color:#ECF2EE;flex-shrink:0}
+.exp-segments{margin-top:16px;display:flex;align-items:center;gap:3px;height:8px;width:100%}
+.exp-seg{height:100%;border-radius:999px;transition:width .25s ease}
+.exp-legend{margin-top:13px;display:flex;flex-wrap:wrap;gap:7px 16px;font-size:13px;color:rgba(236,242,238,.78)}
+.exp-legend-item{display:inline-flex;align-items:center;gap:6px}
+.exp-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+.modal-backdrop{display:flex;position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.68);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
+.modal-backdrop.open{opacity:1;visibility:visible}
+.modal-sheet{width:100%;max-width:402px;max-height:86vh;background:#181B1A;border-top:1px solid rgba(255,255,255,.08);border-radius:28px 28px 0 0;padding:12px 18px calc(var(--safe-bottom) + 18px);display:flex;flex-direction:column;gap:14px;overflow-y:auto;transform:translateY(100%);transition:transform .34s cubic-bezier(.22,1,.36,1);will-change:transform}
+.modal-backdrop.open .modal-sheet{transform:translateY(0)}
+.sheet-bar{width:38px;height:4px;border-radius:999px;background:rgba(255,255,255,.22);margin:0 auto 2px;flex-shrink:0}
+.sheet-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sheet-title-row h3{margin:0;font-size:19px;font-weight:600}
+.sheet-x-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.10);color:rgba(255,255,255,.78);display:flex;align-items:center;justify-content:center;font-size:14px}
+.field-input{width:100%;background:#232625;border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:13px 14px;font-size:16px;color:#ECF2EE;outline:none;min-height:48px}
+.field-input:focus{border-color:#21A038}
+.filter-toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.chip-group{display:flex;gap:6px}
+.chip-btn{padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:500;background:rgba(255,255,255,.09);color:rgba(255,255,255,.75)}
+.chip-btn.active{background:#21A038;color:#FFF}
+.toast-msg{display:none;position:fixed;left:50%;bottom:calc(var(--safe-bottom) + 96px);transform:translateX(-50%);z-index:95;pointer-events:none;padding:10px 18px;border-radius:999px;background:#242927;border:1px solid rgba(255,255,255,.14);color:#ECF2EE;font-size:14.5px;font-weight:500;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.toast-msg.visible{display:block}
+</style>
+</head>
+<body>
+
+<div class="device-frame">
+<div class="hero-mesh-bg" aria-hidden="true"></div>
+<div id="toastMsg" class="toast-msg" aria-live="polite">Готово</div>
+
+<header class="top-header">
+<button id="profileBtn" type="button" class="glass-circle" aria-label="Профиль"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.2 4.2 0 100-8.4 4.2 4.2 0 000 8.4zm0 2.1c-3.9 0-7.2 2.1-7.2 4.8v.6h14.4v-.6c0-2.7-3.3-4.8-7.2-4.8z"/></svg><span id="frozenIndicator" class="frozen-indicator"></span></button>
+<div class="search-box"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="rgba(236,242,238,0.58)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="searchInput" type="text" placeholder="Поиск" autocomplete="off"><button id="clearQueryBtn" type="button" class="clear-query-btn" aria-label="Очистить">✕</button></div>
+<button id="chatBtn" type="button" class="glass-circle" aria-label="Чат"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/><circle cx="9" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="1" fill="currentColor" stroke="none"/></svg></button>
+<button id="emblemBtn" type="button" class="glass-circle" aria-label="Кошелёк Грин"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#21A038"/><polygon points="12,6.5 17,9.5 17,14.5 12,17.5 7,14.5 7,9.5" fill="#FFF"/><circle cx="12" cy="12" r="2.2" fill="#14532D"/></svg></button>
+</header>
+
+<main class="scroll-area no-scrollbar">
+<section id="panel-home" class="tab-panel active">
+<div class="balance-section">
+<div class="balance-top-line"><span class="balance-label">В кошельке</span><span id="frozenChip" class="frozen-chip">Заморожена</span></div>
+<div class="balance-row">
+<button id="balanceBtn" type="button" class="balance-btn"><span id="heroBalanceDisplay" class="balance-amount"><span class="balance-int">746 625</span><span class="balance-dec">.55 ₽</span></span><span class="balance-chevron">&rsaquo;</span></button>
+<div class="balance-controls">
+<button id="toggleEyeBtn" type="button" class="icon-action-btn" aria-label="Скрыть или показать суммы"><svg id="iconEyeClosed" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><line x1="2" y1="2" x2="22" y2="22"/></svg><svg id="iconEyeOpen" style="display:none" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+<button id="moreMenuBtn" type="button" class="icon-action-btn" aria-label="Меню"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg></button>
+</div></div></div>
+
+<div class="carousel-wrap">
+<div class="left-stack">
+<button id="qrStackBtn" type="button" class="stack-btn" aria-label="QR сканер"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 012-2h2"/><path d="M4 16v2a2 2 0 002 2h2"/><path d="M16 4h2a2 2 0 012 2v2"/><path d="M16 20h2a2 2 0 002-2v-2"/><path d="M8 12h8"/></svg></button>
+<button id="shieldStackBtn" type="button" class="stack-btn" aria-label="Безопасность"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.7c0 4.8-3.2 9.1-7.5 10.3-4.3-1.2-7.5-5.5-7.5-10.3V6L12 3z"/><path d="M9 12.2l2 2 4-4"/></svg></button>
+</div>
+<div class="cards-row no-scrollbar">
+<button id="openAccountScreenTile" type="button" class="glass-tile tile-account"><div><div class="card-emblem"><span></span></div><div class="tile-last4">4150</div></div><div><div id="tileAccountBalance" class="tile-value">746 625.55 ₽</div><div class="tile-sub">Счёт •• 8421</div></div></button>
+<button id="openBonusTile" type="button" class="glass-tile tile-bonus"><div class="green-badge-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg></div><div><div id="tileBonusValue" class="tile-value">21</div><div class="tile-sub">Бонусы</div></div></button>
+<button id="openSavingsTile" type="button" class="glass-tile tile-savings"><div class="green-badge-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><circle cx="13" cy="11" r="1" fill="currentColor" stroke="none"/></svg></div><div><div id="tileSavingsValue" class="tile-value">45 000 ₽</div><div class="tile-sub">Копилка</div></div></button>
+</div></div>
+
+<div class="surface-card">
+<div class="card-head-row"><button id="toggleHistoryCollapseBtn" type="button" class="card-head-title-btn"><h2 class="card-heading">История</h2><svg id="historyChevronIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s ease"><path d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg></button><button id="openAllHistoryBtn" type="button" class="link-accent">Все</button></div>
+<div id="homeHistoryList" class="history-list"></div>
+</div>
+
+<div class="surface-card">
+<h2 class="card-heading">Переводы</h2>
+<button id="openTransferSheetBtn" type="button" class="transfer-bar-btn"><span class="transfer-bar-text">По номеру телефона или в другой банк</span><span class="transfer-arrow-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></button>
+<div class="contacts-strip no-scrollbar">
+<button id="ownAccountTileBtn" type="button" class="contact-btn"><div class="contact-square"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4m0 0L3.5 7.5M7 4l3.5 3.5M17 8v12m0 0l3.5-3.5M17 20l-3.5-3.5"/></svg></div><span class="contact-label">Между своими</span></button>
+<button id="abroadTransferTileBtn" type="button" class="contact-btn"><div class="contact-square"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 010 18M12 3a13.5 13.5 0 000 18"/></svg></div><span class="contact-label">В другую страну</span></button>
+<button type="button" data-recipient="Алиасхаб" class="contact-btn quick-recipient-btn"><div class="contact-square"><svg width="60" height="60" viewBox="0 0 56 56" fill="none"><defs><linearGradient id="skyPersonGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3B82A6"/><stop offset="55%" stop-color="#256B52"/><stop offset="100%" stop-color="#193A2E"/></linearGradient></defs><rect width="56" height="56" fill="url(#skyPersonGrad)"/><circle cx="28" cy="21" r="8.5" fill="rgba(255,255,255,0.88)"/><path d="M13 50c1.5-10 7.5-15 15-15s13.5 5 15 15H13z" fill="rgba(255,255,255,0.88)"/></svg></div><span class="contact-label">Алиасхаб</span></button>
+<button type="button" data-recipient="Артем Монец" class="contact-btn quick-recipient-btn"><div class="contact-square" style="font-size:20px;font-weight:600;color:#9BA29E">А</div><span class="contact-label">Артем Монец</span></button>
+<button type="button" data-recipient="вирка" class="contact-btn quick-recipient-btn"><div class="contact-square contact-square-blue">В<span class="contact-count-badge">1</span></div><span class="contact-label">вирка</span></button>
+</div></div>
+
+<div class="surface-card">
+<div class="card-head-row" style="margin-bottom:14px"><h2 class="card-heading">Расходы в декабре</h2><button id="openExpensesBreakdownBtn" type="button" class="link-accent">Все</button></div>
+<div class="tiles-row no-scrollbar">
+<button type="button" class="expense-box expense-detail-trigger"><div class="expense-badge" style="background:#2F3230"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8EFEA" stroke-width="3"><circle cx="12" cy="12" r="7" stroke-dasharray="14 4 10 4 8 4"/></svg></div><div><div id="decAllSum" class="expense-num">19 632,23 ₽</div><div class="expense-desc">Все расходы</div></div></button>
+<button type="button" class="expense-box expense-detail-trigger"><div class="expense-badge" style="background:#3D451B"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#B9C936" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7a2 2 0 002 2v9M5 3v4a2 2 0 002 2M9 3v4M16 3v18M16 3c2.2 0 3.5 1.8 3.5 4.5S18.2 12 16 12"/></svg></div><div><div class="expense-desc">Кафе, рестораны, фастфуд</div><div id="decCafeSum" class="expense-num" style="margin-top:4px">6 385 ₽</div></div></button>
+<button type="button" class="expense-box expense-detail-trigger"><div class="expense-badge" style="background:#382B47"><svg width="19" height="19" viewBox="0 0 24 24" fill="#A985E5"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zm6.5 1a2.75 2.75 0 100-5.5 2.75 2.75 0 000 5.5zM9 13c-3.3 0-6 1.8-6 4v1.5h12V17c0-2.2-2.7-4-6-4zm6.5 1c-.6 0-1.2.1-1.7.3 1.4 1 2.2 2.2 2.2 3.7v.5h5V17c0-1.7-2.4-3-5.5-3z"/></svg></div><div><div class="expense-desc">Переводы людям</div><div id="decPeopleSum" class="expense-num" style="margin-top:4px">5 038 ₽</div></div></button>
+</div></div>
+
+<div class="surface-card" style="margin-bottom:20px">
+<h2 class="card-heading" style="margin-bottom:14px">Сервисы</h2>
+<div class="tiles-row no-scrollbar">
+<button type="button" data-service="Оформить" class="service-box service-tile-trigger"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2D8A46" stroke-width="1.85"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8v8M8 12h8"/></svg><span class="service-title">Оформить</span></button>
+<button type="button" data-service="Маркет" class="service-box service-tile-trigger"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2D8A46" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 4h2.8l2.2 11.2a1.5 1.5 0 001.5 1.2h8.8a1.5 1.5 0 001.4-1.1L21 7.5H6.2"/></svg><span class="service-title">Маркет</span></button>
+<button type="button" data-service="Каталог" class="service-box service-tile-trigger"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2D8A46" stroke-width="1.85"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span class="service-title">Каталог</span></button>
+</div></div>
+</section>
+
+<section id="panel-savings" class="tab-panel"><div class="page-title-wrap"><h1>Накопления</h1></div><div class="surface-card"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;color:rgba(255,255,255,0.65)">Копилка</span><span style="padding:4px 11px;border-radius:999px;background:rgba(45,138,70,0.2);color:#2D8A46;font-size:13px;font-weight:500">15% годовых</span></div><div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:12px"><span id="savingsTabVal" style="font-size:24px;font-weight:500">45 000 ₽</span><span style="font-size:13.5px;color:rgba(255,255,255,0.5)">из 100 000 ₽</span></div><div class="progress-rail"><div id="savingsTabProgress" class="progress-bar" style="width:45%"></div></div><div class="grid-2"><button id="savingsTabAddBtn" type="button" class="action-primary">Пополнить</button><button id="savingsTabTakeBtn" type="button" class="action-secondary">Снять</button></div></div></section>
+
+<section id="panel-lifestyle" class="tab-panel"><div class="page-title-wrap"><h1>Для жизни</h1></div><div class="surface-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div style="font-size:14px;color:rgba(255,255,255,0.6)">Бонусы</div><div id="lifestyleBonusVal" style="font-size:24px;font-weight:600;color:#2D8A46;margin-top:2px">21</div><div style="font-size:13px;color:rgba(255,255,255,0.5)">Обмен 1:1 в рубли</div></div><button id="lifestyleExchangeBtn" type="button" class="action-primary" style="width:auto;padding:12px 18px">Обменять</button></div></section>
+
+<section id="panel-payments" class="tab-panel"><div class="page-title-wrap"><h1>Платежи</h1></div><div class="surface-card"><button type="button" data-pay-title="Мобильная связь" data-pay-sub="+7 (916) 482-84-21" data-pay-sum="650" class="quick-pay-row" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.06);text-align:left"><div><div style="font-size:16px;font-weight:500">Мобильная связь</div><div style="font-size:13.5px;color:rgba(255,255,255,0.5);margin-top:2px">Счёт •• 8421</div></div><span style="color:#2D8A46;font-weight:500;font-size:16px">650 ₽</span></button><button type="button" data-pay-title="ЖКХ" data-pay-sub="Лицевой счёт 8421" data-pay-sum="3480" class="quick-pay-row" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 0 3px;text-align:left"><div><div style="font-size:16px;font-weight:500">ЖКХ и коммунальные услуги</div><div style="font-size:13.5px;color:rgba(255,255,255,0.5);margin-top:2px">Без комиссии</div></div><span style="color:#2D8A46;font-weight:500;font-size:16px">3 480 ₽</span></button></div></section>
+
+<section id="panel-credits" class="tab-panel"><div class="page-title-wrap"><h1>Кредиты</h1></div><div class="surface-card"><div style="font-size:16px;font-weight:500">Платёжный счёт •• 8421</div><div id="creditsTabBal" style="font-size:24px;font-weight:500;letter-spacing:-.02em;margin:8px 0 14px">746 625.55 ₽</div><button id="openAccountFromCreditsBtn" type="button" class="action-primary">Открыть Платёжный счёт •• 8421</button></div></section>
+</main>
+
+<nav class="bottom-nav" aria-label="Навигация"><div class="nav-tabs">
+<button type="button" data-tab="home" class="nav-btn active"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"/><path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"/></svg><span class="nav-text">Главный</span></button>
+<button type="button" data-tab="savings" class="nav-btn"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill-opacity="0.26"/><rect x="7.5" y="11" width="2" height="5.5" rx="1"/><rect x="11" y="8" width="2" height="8.5" rx="1"/><rect x="14.5" y="9.5" width="2" height="7" rx="1"/></svg><span class="nav-text">Накопления</span></button>
+<button type="button" data-tab="lifestyle" class="nav-btn"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2l2.5 3.1 3.9.6-.8 3.9 2.4 3.1-3.4 2-.7 3.9-3.9-1.2-3.9 1.2-.7-3.9-3.4-2 2.4-3.1-.8-3.9 3.9-.6L12 3.2z" fill-opacity="0.28"/><path d="M9.5 13c.7.9 1.6 1.3 2.5 1.3s1.8-.4 2.5-1.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span class="nav-text">Для жизни</span></button>
+<button type="button" data-tab="payments" class="nav-btn"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><rect x="3.5" y="4.5" width="17" height="15" rx="4" fill-opacity="0.26"/><path d="M8.5 12h7m0 0l-2.8-2.8M15.5 12l-2.8 2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span class="nav-text">Платежи</span></button>
+<button type="button" data-tab="credits" class="nav-btn"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><rect x="3.5" y="5" width="17" height="14" rx="4" fill-opacity="0.26"/><path d="M3.5 9.5h17" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="14" r="1.3"/></svg><span class="nav-text">Кредиты</span></button>
+</div><div class="home-indicator"></div></nav>
+</div>
+
+<div id="accountPage" class="no-scrollbar" aria-label="Платёжный счёт •• 8421">
+<div class="account-bg" aria-hidden="true"><span class="accent-ray"></span><span class="accent-ray2"></span><span class="bottom-fade"></span></div>
+<div class="account-content">
+<div class="account-nav-bar">
+<button id="accBackBtn" type="button" class="back-btn" aria-label="Назад"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+<button id="accEyeBtn" type="button" class="icon-action-btn" aria-label="Скрыть суммы"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/><line x1="2" y1="2" x2="22" y2="22"/></svg></button>
+</div>
+<div class="account-summary">
+<div class="account-caption">Платёжный счёт •• 8421</div>
+<button id="accBalanceBtn" type="button" class="account-balance-text">746 625,55 ₽</button>
+<div id="accDecLine" class="account-dec-line">Расходы в декабре: 19 632,23 ₽</div>
+<div class="pills-scroll no-scrollbar">
+<button id="accPlusPillBtn" type="button" class="pill-btn pill-plus" aria-label="Добавить">+</button>
+<button id="accPayPillBtn" type="button" class="pill-btn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg><span>Pay</span></button>
+<button id="accMirPillBtn" type="button" class="pill-btn pill-card-badge"><span class="card-emblem" style="width:24px;height:15px"><span></span></span><span>МИР Грин •• 4150</span></button>
+</div>
+<div class="quick-actions-3">
+<button id="accTransferTile" type="button" class="quick-action-tile"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h8a2 2 0 012 2v8a2 2 0 01-2 2h-8"/><path d="M4 12h11"/><path d="M11 8l4 4-4 4"/></svg><span>Перевести</span></button>
+<button id="accTopUpTile" type="button" class="quick-action-tile"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.5A8.5 8.5 0 1114.5 3.6"/><path d="M18 3v5M15.5 5.5h5"/><path d="M10 9.5h3a2 2 0 010 4h-3m0-4v7m-1.5-2h4"/></svg><span>Пополнить</span></button>
+<button id="accConfigureTile" type="button" class="quick-action-tile"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="8.8" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.2" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg><span>Настроить</span></button>
+</div></div>
+<div class="acc-card"><h2 class="acc-h2">Условия тарифа</h2><p class="acc-muted-p">Стоимость, бонусы и лимиты</p><button id="accTariffBtn" type="button" class="acc-row-btn" style="margin-top:10px;padding-bottom:3px"><span class="acc-row-left"><span class="acc-row-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16l1.5 1.5L14 14.5"/></svg></span><span class="acc-row-main">Посмотреть</span></span><span style="color:rgba(255,255,255,0.45);font-size:20px">&rsaquo;</span></button></div>
+<div class="acc-card"><h2 class="acc-h2">Совместный счёт</h2><p class="acc-muted-p">Для планирования общего бюджета и оплаты совместных покупок с близким</p><button id="accShareBtn" type="button" class="acc-pill-wide">Поделиться счётом</button></div>
+<div class="acc-card"><h2 class="acc-h2">Реквизиты счёта</h2><button id="accRequisitesRowBtn" type="button" class="acc-row-btn" style="margin-top:10px;padding-bottom:3px"><span class="acc-row-left"><span class="acc-row-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h4"/><circle cx="15" cy="16" r="1" fill="currentColor" stroke="none"/></svg></span><span><span class="acc-row-main">Номер счёта</span><span class="acc-row-hint">40817810238119328421</span></span></span></button></div>
+<button id="accExpensesBtn" type="button" class="acc-card" style="width:calc(100% - 24px);text-align:left;display:block">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px"><div><div style="font-size:14.5px;color:rgba(236,242,238,0.56)">Расходы в декабре</div><div id="accExpensesTotal" style="margin-top:5px;font-size:24px;font-weight:500;letter-spacing:-.02em;color:#F0F4F2">19 632,23 ₽</div></div><div class="acc-circle-btn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8EFEA" stroke-width="3"><circle cx="12" cy="12" r="6.8" stroke-dasharray="14 4 10 4 8 4"/></svg></div></div>
+<div class="exp-segments"><div id="segCafe" class="exp-seg" style="width:33%;background:#84CC16"></div><div id="segPeople" class="exp-seg" style="width:26%;background:#8B5CF6"></div><div id="segMarket" class="exp-seg" style="width:22%;background:#10B981"></div><div id="segOther" class="exp-seg" style="width:19%;background:#9CA3AF"></div></div>
+<div class="exp-legend"><span class="exp-legend-item"><span class="exp-dot" style="background:#84CC16"></span>Кафе, рестораны, фастфуд</span><span class="exp-legend-item"><span class="exp-dot" style="background:#8B5CF6"></span>Переводы людям</span><span class="exp-legend-item"><span class="exp-dot" style="background:#10B981"></span>Маркетплейсы</span><span class="exp-legend-item"><span class="exp-dot" style="background:#9CA3AF"></span>Другие расходы</span></div>
+</button>
+<div class="acc-card"><div class="card-head-row" style="margin-bottom:8px"><h2 class="acc-h2">История</h2><button id="accHistoryArrowBtn" type="button" class="acc-circle-btn" aria-label="Вся история">&rsaquo;</button></div><div id="accHistoryList" class="history-list"></div></div>
+<div class="acc-card"><h2 class="acc-h2" style="margin-bottom:8px">Настройки счёта</h2>
+<button id="accStatementsRow" type="button" class="acc-row-btn"><span class="acc-row-left"><span class="acc-row-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h9a2 2 0 012 2v12a2 2 0 01-2 2H8a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M4 7v12a2 2 0 002 2h10"/><path d="M10 8h5M10 12h5M10 16h3"/></svg></span><span class="acc-row-main">Выписки и справки</span></span></button>
+<button id="accNotifRow" type="button" class="acc-row-btn"><span class="acc-row-left"><span class="acc-row-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span id="accNotifDot" style="position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:#2D8A46"></span></span><span><span class="acc-row-main">Уведомления</span><span id="accNotifHint" class="acc-row-hint">Push и СМС включены</span></span></span></button>
+<button id="accPriorityRow" type="button" class="acc-row-btn"><span class="acc-row-left"><span class="acc-row-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,3 14.6,8.4 20.5,9.2 16.2,13.4 17.3,19.3 12,16.5 6.7,19.3 7.8,13.4 3.5,9.2 9.4,8.4"/></svg></span><span><span class="acc-row-main">Приоритетный счёт</span><span id="accPriorityHint" class="acc-row-hint">И другие настройки переводов</span></span></span></button>
+<button id="accCloseRow" type="button" class="acc-row-btn"><span class="acc-row-left"><span class="acc-row-ico" style="color:#E85D26"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg></span><span><span class="acc-row-main">Закрыть счёт</span><span class="acc-row-hint">Вместе с картой</span></span></span></button>
+<button id="accOtherSettingsBtn" type="button" class="acc-pill-wide">Другие настройки</button>
+</div></div></div>
+
+<div id="sheetFullHistory" class="modal-backdrop"><div class="modal-sheet" style="height:82vh"><div class="sheet-bar"></div><div class="sheet-title-row"><h3>История операций</h3><button type="button" data-close-sheet="sheetFullHistory" class="sheet-x-btn">✕</button></div><input id="modalHistorySearch" type="text" class="field-input" placeholder="Поиск по операциям"><div class="filter-toolbar"><div class="chip-group"><button type="button" data-filter="all" class="chip-btn filter-mode-btn active">Все</button><button type="button" data-filter="income" class="chip-btn filter-mode-btn">Пополнения</button><button type="button" data-filter="expense" class="chip-btn filter-mode-btn">Списания</button></div><button id="openAddTxSheetBtn" type="button" class="chip-btn active">+ Добавить</button></div><div id="fullHistoryList" class="history-list no-scrollbar" style="overflow-y:auto;flex:1"></div></div></div>
+<div id="sheetAddTx" class="modal-backdrop"><div class="modal-sheet"><div class="sheet-bar"></div><div class="sheet-title-row"><h3>Новая операция</h3><button type="button" data-close-sheet="sheetAddTx" class="sheet-x-btn">✕</button></div><div class="grid-2"><button id="opTypeIncomeBtn" type="button" class="action-primary" style="padding:10px">Пополнение (+)</button><button id="opTypeExpenseBtn" type="button" class="action-secondary" style="padding:10px">Списание (−)</button></div><input id="txTitleInput" type="text" class="field-input" placeholder="Название или получатель"><input id="txSubInput" type="text" class="field-input" placeholder="Описание (например, Перевод по СБП)"><input id="txSumInput" type="number" step="0.01" class="field-input" placeholder="Сумма (₽)"><button id="createTxSubmitBtn" type="button" class="action-primary">Сохранить</button></div></div>
+<div id="sheetTxDetails" class="modal-backdrop"><div class="modal-sheet"><div class="sheet-bar"></div><div class="sheet-title-row"><h3>Детали операции</h3><button type="button" data-close-sheet="sheetTxDetails" class="sheet-x-btn">✕</button></div><div id="txDetailsBody" style="padding:16px;border-radius:18px;background:#232625;display:flex;flex-direction:column;gap:11px;font-size:15px"></div><div class="grid-2"><button id="repeatTxBtn" type="button" class="action-secondary">Повторить</button><button id="deleteTxBtn" type="button" class="action-danger">Удалить</button></div></div></div>
+<div id="sheetBalanceEdit" class="modal-backdrop"><div class="modal-sheet"><div class="sheet-bar"></div><div class="sheet-title-row"><h3>Баланс кошелька</h3><button type="button" data-close-sheet="sheetBalanceEdit" class="sheet-x-btn">✕</button></div><input id="editBalanceInput" type="number" step="0.01" class="field-input" placeholder="Баланс (₽)"><input id="editBonusInput" type="number" class="field-input" placeholder="Бонусы"><div class="grid-2"><button id="editToAddTxBtn" type="button" class="action-secondary">+ Операция</button><button id="saveBalanceEditBtn" type="button" class="action-primary">Сохранить</button></div><button id="resetStateBtn" type="button" style="font-size:13px;color:rgba(255,255,255,0.5);padding:6px;display:none">Сбросить данные</button></div></div>
+<div id="sheetTransfer" class="modal-backdrop"><div class="modal-sheet"><div class="sheet-bar"></div><div class="sheet-title-row"><h3>Перевод</h3><button type="button" data-close-sheet="sheetTransfer" class="sheet-x-btn">✕</button></div><div class="chip-group no-scrollbar" style="overflow-x:auto"><button type="button" data-preset="Алиасхаб" class="chip-btn preset-contact-btn">Алиасхаб</button><button type="button" data-preset="Артем Монец" class="chip-btn preset-contact-btn">Артем Монец</button><button type="button" data-preset="вирка" class="chip-btn preset-contact-btn">вирка</button><button type="button" data-preset="Маргарита Сергеевна Б." class="chip-btn preset-contact-btn">Маргарита С.</button></div><input id="transferRecipientInput" type="text" class="field-input" placeholder="Номер телефона, счёта или имя"><input id="transferCommentInput" type="text" class="field-input" value="Перевод по СБП" placeholder="Комментарий"><input id="transferAmountInput" type="number" step="0.01" class="field-input" placeholder="Сумма (₽)"><button id="submitTransferBtn" type="button" class="action-primary">Перевести</button></div></div>
+<div id="sheetBonus" class="modal-backdrop"><div class="modal-sheet"><div class="sheet-bar"></div><div class="sheet-title-row"><h3>Бонусы (1:1)</h3><button type="button" data-close-sheet="sheetBonus" class="sheet-x-btn">✕</button></div><p style="margin:0;font-size:15px;color:rgba(255,255,255,0.68)">Доступно бонусов: <strong id="bonusAvailText" style="color:#2D8A46">21</strong></p><input id="bonusAmountInput" type="number" class="field-input" placeholder="Количество бонусов"><button id="exchangeBonusBtn" type="button" class="action-primary">Обменять в рубли</button></div></div>
+<div id="sheetSavings" class="modal-backdrop"><div class="modal-sheet"><div class="sheet-bar"></div><div class="sheet-title-row"><h3>Копилка</h3><button type="button" data-close-sheet="sheetSavings" class="sheet-x-btn">✕</button></div><div style="padding:14px;border-radius:18px;background:#232625"><div style="display:flex;justify-content:space-between;font-size:14px"><span style="color:rgba(255,255,255,0.6)">Накоплено из 100 000 ₽</span><span id="savingsSheetSum" style="color:#2D8A46;font-weight:500">45 000 ₽</span></div><div class="progress-rail" style="margin-bottom:2px"><div id="savingsSheetBar" class="progress-bar" style="width:45%"></div></div></div><input id="savingsSumInput" type="number" step="0.01" class="field-input" placeholder="Сумма (₽)"><div class="grid-2"><button id="savingsDepositBtn" type="button" class="action-primary">Пополнить</button><button id="savingsWithdrawBtn" type="button" class="action-secondary">Снять</button></div></div></div>
+<div id="sheetQr" class="modal-backdrop"><div class="modal-sheet" style="text-align:center"><div class="sheet-bar"></div><div class="sheet-title-row"><h3>Оплата по QR</h3><button type="button" data-close-sheet="sheetQr" class="sheet-x-btn">✕</button></div><div style="width:160px;height:160px;margin:6px auto;border-radius:20px;border:2px dashed #2D8A46;background:rgba(20,83,45,0.32);display:flex;align-items:center;justify-content:center"><svg width="86" height="86" viewBox="0 0 36 36" fill="#ECF2EE"><path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zm18-4h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zm10-24h2v4h-2V4zm4 2h2v6h-2V6zm-6 6h4v2h-4v-2zm-10 4h6v2H4v-2zm8 0h4v4h-4v-4zm6 2h6v2h-6v-2zm8-2h6v4h-6v-4zm-12 6h2v6h-2v-6zm4 2h4v2h-4v-2zm6 0h4v6h-4v-6zm-4 4h2v4h-2v-4zm6 2h4v2h-4v-2z"/></svg></div><button id="payQrDemoBtn" type="button" class="action-primary">Оплатить 450 ₽</button></div></div>
+<div id="sheetSecurity" class="modal-backdrop"><div class="modal-sheet"><div class="sheet-bar"></div><div class="sheet-title-row"><h3>Безопасность</h3><button type="button" data-close-sheet="sheetSecurity" class="sheet-x-btn">✕</button></div><div style="padding:15px;border-radius:18px;background:#232625;display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:15.5px;font-weight:500">Заморозить карту 4150</div><div style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:2px">Запретить списания</div></div><button id="freezeToggleBtn" type="button" style="width:52px;height:31px;border-radius:999px;background:rgba(255,255,255,0.16);padding:4px;display:flex;align-items:center"><span id="freezeKnob" style="width:23px;height:23px;border-radius:50%;background:#FFF;transition:transform .2s ease"></span></button></div><div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px"><span style="color:rgba(255,255,255,0.6)">Дневной лимит</span><span id="limitValText" style="color:#2D8A46;font-weight:500">150 000 ₽</span></div><input id="limitRangeInput" type="range" min="5000" max="500000" step="5000" value="150000" style="width:100%;accent-color:#21A038"></div><button id="saveSecurityBtn" type="button" class="action-primary">Сохранить</button></div></div>
+<div id="sheetInfo" class="modal-backdrop"><div class="modal-sheet"><div class="sheet-bar"></div><div class="sheet-title-row"><h3 id="infoSheetTitle">Информация</h3><button type="button" data-close-sheet="sheetInfo" class="sheet-x-btn">✕</button></div><div id="infoSheetBody" style="display:flex;flex-direction:column;gap:11px;font-size:15px"></div></div></div>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+var STORAGE_KEY='green_wallet_stable_v15';
+var DEFAULT_STATE={balance:746625.55,bonus:21,savings:45000,savingsGoal:100000,decExpensesTotal:19632.23,decExpensesCafe:6385,decExpensesPeople:5038,decExpensesMarket:4320,hidden:false,frozen:false,dailyLimit:150000,notifications:true,priority:true,historyCollapsed:false,transactions:[
+{id:1,title:'Маргарита Сергеевна Б.',subtitle:'Сегодня, 14:32 • Перевод по СБП',amount:600,type:'income',avatar:'shield-t'},
+{id:2,title:'Маргарита Сергеевна Б.',subtitle:'Сегодня, 11:07 • Перевод по СБП',amount:500,type:'income',avatar:'shield-t'},
+{id:3,title:'Алексей Игоревич Б.',subtitle:'Вчера, 19:45 • Входящий перевод',amount:147550,type:'income',avatar:'arrow-down'},
+{id:4,title:'Пятёрочка',subtitle:'Вчера, 18:12 • Супермаркеты',amount:1247.30,type:'expense',avatar:'neutral'},
+{id:5,title:'Яндекс Go',subtitle:'Вчера, 09:03 • Транспорт',amount:389,type:'expense',avatar:'neutral'},
+{id:6,title:'Кофейня «Шоколадница»',subtitle:'13 декабря, 08:40 • Кафе и рестораны',amount:520,type:'expense',avatar:'neutral'},
+{id:7,title:'Netflix',subtitle:'12 декабря, 21:15 • Подписки',amount:899,type:'expense',avatar:'neutral'},
+{id:8,title:'Артем Монец',subtitle:'12 декабря, 15:20 • Перевод по СБП',amount:2000,type:'expense',avatar:'neutral'},
+{id:9,title:'Зарплата',subtitle:'10 декабря, 10:00 • Поступление',amount:85000,type:'income',avatar:'arrow-down'},
+{id:10,title:'ЖКХ',subtitle:'10 декабря, 09:12 • Коммунальные услуги',amount:3480,type:'expense',avatar:'neutral'}]};
+function cloneDefaultState(){return JSON.parse(JSON.stringify(DEFAULT_STATE))}
+function loadState(){try{var raw=localStorage.getItem(STORAGE_KEY);if(!raw)return cloneDefaultState();var p=JSON.parse(raw);if(!p||typeof p!=='object')return cloneDefaultState();return{balance:typeof p.balance==='number'&&!isNaN(p.balance)?p.balance:DEFAULT_STATE.balance,bonus:typeof p.bonus==='number'&&!isNaN(p.bonus)?p.bonus:DEFAULT_STATE.bonus,savings:typeof p.savings==='number'&&!isNaN(p.savings)?p.savings:DEFAULT_STATE.savings,savingsGoal:typeof p.savingsGoal==='number'&&p.savingsGoal>0?p.savingsGoal:DEFAULT_STATE.savingsGoal,decExpensesTotal:typeof p.decExpensesTotal==='number'&&!isNaN(p.decExpensesTotal)?p.decExpensesTotal:DEFAULT_STATE.decExpensesTotal,decExpensesCafe:typeof p.decExpensesCafe==='number'&&!isNaN(p.decExpensesCafe)?p.decExpensesCafe:DEFAULT_STATE.decExpensesCafe,decExpensesPeople:typeof p.decExpensesPeople==='number'&&!isNaN(p.decExpensesPeople)?p.decExpensesPeople:DEFAULT_STATE.decExpensesPeople,decExpensesMarket:typeof p.decExpensesMarket==='number'&&!isNaN(p.decExpensesMarket)?p.decExpensesMarket:DEFAULT_STATE.decExpensesMarket,hidden:Boolean(p.hidden),frozen:Boolean(p.frozen),dailyLimit:typeof p.dailyLimit==='number'&&p.dailyLimit>=5000?p.dailyLimit:DEFAULT_STATE.dailyLimit,notifications:p.notifications!==undefined?Boolean(p.notifications):true,priority:p.priority!==undefined?Boolean(p.priority):true,historyCollapsed:Boolean(p.historyCollapsed),transactions:Array.isArray(p.transactions)?p.transactions:cloneDefaultState().transactions}}catch(e){return cloneDefaultState()}}
+var state=loadState();var currentFilter='all',currentOpType='income',selectedTxId=null,toastTimeout=null;
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){}}
+function onClick(id,fn){var el=document.getElementById(id);if(el)el.addEventListener('click',fn)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function formatSpacedInt(n){return String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function formatAmountShort(num){var abs=Math.abs(num);if(Math.abs(abs-Math.round(abs))<0.001)return formatSpacedInt(abs)+' ₽';var parts=abs.toFixed(2).split('.');return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+'.'+parts[1]+' ₽'}
+function formatAmountComma(num){var sign=num<0?'−':'';var parts=Math.abs(num).toFixed(2).split('.');return sign+parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+','+parts[1]+' ₽'}
+function showToast(t){var el=document.getElementById('toastMsg');if(!el)return;el.textContent=t;el.classList.add('visible');clearTimeout(toastTimeout);toastTimeout=setTimeout(function(){el.classList.remove('visible')},2200)}
+function fakePush(title,amount){var el=document.getElementById('toastMsg');if(!el)return;el.textContent=title+' • −'+formatAmountShort(amount);el.classList.add('visible');clearTimeout(toastTimeout);toastTimeout=setTimeout(function(){el.classList.remove('visible')},3200)}
+function copyText(text,msg){try{var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta)}catch(e){}showToast(msg||'Скопировано')}
+function openSheet(id){var el=document.getElementById(id);if(el)el.classList.add('open')}
+function closeSheet(id){var el=document.getElementById(id);if(el)el.classList.remove('open')}
+function openAccountView(){renderAccountView();var page=document.getElementById('accountPage');if(page){page.classList.add('open');page.scrollTop=0}setTimeout(function(){fakePush('Покупка',450)},900)}
+function closeAccountView(){var page=document.getElementById('accountPage');if(page)page.classList.remove('open')}
+function avatarHtml(tx){if(tx.avatar==='shield-t')return '<div class="avatar-circle avatar-yellow-shield"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M5 4.2h14v7.6c0 4.4-3.1 7.6-7 9.2-3.9-1.6-7-4.8-7-9.2V4.2z" fill="#FFF"/><path d="M8.5 7.4h7v2h-2.3v6.2h-2.4V9.4H8.5v-2z" fill="#141414"/></svg></div>';if(tx.avatar==='arrow-down')return '<div class="avatar-circle avatar-dark-arrow"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4.5h4v8h3.8L12 19.3 6.2 12.5H10v-8z"/></svg></div>';var ch=(tx.title||'Г').trim().charAt(0).toUpperCase();return '<div class="avatar-circle avatar-neutral">'+esc(ch)+'</div>'}
+function txRowHtml(tx){var isInc=tx.type==='income';var sign=isInc?'+':'−';var sumStr=state.hidden?'••••':(sign+formatAmountShort(tx.amount));return '<button type="button" data-tx-id="'+tx.id+'" class="history-item"><span class="history-left">'+avatarHtml(tx)+'<span class="history-meta"><span class="history-title">'+esc(tx.title)+'</span><span class="history-sub">'+esc(tx.subtitle)+'</span></span></span><span class="history-sum '+(isInc?'sum-plus':'sum-minus')+'">'+sumStr+'</span></button>'}
+function renderHomeHistory(){var listEl=document.getElementById('homeHistoryList');var chev=document.getElementById('historyChevronIcon');var searchEl=document.getElementById('searchInput');if(!listEl)return;var query=searchEl?searchEl.value.trim().toLowerCase():'';var filtered=state.transactions.filter(function(item){if(!query)return true;return item.title.toLowerCase().indexOf(query)!==-1||item.subtitle.toLowerCase().indexOf(query)!==-1});if(state.historyCollapsed&&!query){listEl.classList.add('collapsed');if(chev)chev.style.transform='rotate(180deg)';return}listEl.classList.remove('collapsed');if(chev)chev.style.transform='rotate(0deg)';var items=query?filtered:filtered.slice(0,3);listEl.innerHTML=items.length===0?'<div style="text-align:center;padding:16px 0;font-size:15px;color:rgba(255,255,255,0.45)">Ничего не найдено</div>':items.map(txRowHtml).join('')}
+function renderFullHistory(){var listEl=document.getElementById('fullHistoryList');var searchEl=document.getElementById('modalHistorySearch');if(!listEl)return;var q=searchEl?searchEl.value.trim().toLowerCase():'';document.querySelectorAll('.filter-mode-btn').forEach(function(btn){btn.classList.toggle('active',btn.dataset.filter===currentFilter)});var items=state.transactions.filter(function(tx){var matchType=currentFilter==='all'||tx.type===currentFilter;var matchQ=!q||tx.title.toLowerCase().indexOf(q)!==-1||tx.subtitle.toLowerCase().indexOf(q)!==-1;return matchType&&matchQ});listEl.innerHTML=items.length===0?'<div style="text-align:center;padding:26px 0;font-size:15px;color:rgba(255,255,255,0.45)">Операций нет</div>':items.map(txRowHtml).join('')}
+function renderAccountView(){var balEl=document.getElementById('accBalanceBtn');var decLineEl=document.getElementById('accDecLine');var expTotalEl=document.getElementById('accExpensesTotal');var accHistEl=document.getElementById('accHistoryList');if(balEl){if(state.hidden){balEl.textContent='•••••• ₽'}else{var p=Math.abs(state.balance).toFixed(2).split('.');balEl.innerHTML='<span style="color:#F3F7F5">'+formatSpacedInt(state.balance)+'</span><span style="color:rgba(243,247,245,.42)">,'+p[1]+' ₽</span>'}}if(decLineEl)decLineEl.textContent=state.hidden?'Расходы в декабре: •••• ₽':('Расходы в декабре: '+formatAmountComma(state.decExpensesTotal));if(expTotalEl)expTotalEl.textContent=state.hidden?'•••• ₽':formatAmountComma(state.decExpensesTotal);var total=Math.max(1,state.decExpensesTotal);var pCafe=Math.max(8,Math.round((state.decExpensesCafe/total)*100));var pPeople=Math.max(8,Math.round((state.decExpensesPeople/total)*100));var pMarket=Math.max(8,Math.round((state.decExpensesMarket/total)*100));var pOther=Math.max(8,100-pCafe-pPeople-pMarket);['segCafe','segPeople','segMarket','segOther'].forEach(function(id,i){var el=document.getElementById(id);if(el)el.style.width=[pCafe,pPeople,pMarket,pOther][i]+'%'});var nDot=document.getElementById('accNotifDot');var nHint=document.getElementById('accNotifHint');var pHint=document.getElementById('accPriorityHint');if(nDot)nDot.style.display=state.notifications?'block':'none';if(nHint)nHint.textContent=state.notifications?'Push и СМС включены':'Уведомления отключены';if(pHint)pHint.textContent=state.priority?'Основной счёт •• 8421':'И другие настройки переводов';if(accHistEl){var top3=state.transactions.slice(0,3);accHistEl.innerHTML=top3.length===0?'<div style="text-align:center;padding:16px 0;font-size:15px;color:rgba(255,255,255,0.45)">Операций нет</div>':top3.map(txRowHtml).join('')}}
+function renderAll(){var abs=Math.abs(state.balance);var parts=abs.toFixed(2).split('.');var sign=state.balance<0?'−':'';var intFormatted=sign+parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');var heroEl=document.getElementById('heroBalanceDisplay');var tileAccEl=document.getElementById('tileAccountBalance');var tileBonusEl=document.getElementById('tileBonusValue');var tileSavEl=document.getElementById('tileSavingsValue');var savTabEl=document.getElementById('savingsTabVal');var lifeBonEl=document.getElementById('lifestyleBonusVal');var credBalEl=document.getElementById('creditsTabBal');var decAllEl=document.getElementById('decAllSum');var decCafeEl=document.getElementById('decCafeSum');var decPeopleEl=document.getElementById('decPeopleSum');if(state.hidden){if(heroEl)heroEl.innerHTML='<span class="balance-int">••••••</span>';if(tileAccEl)tileAccEl.textContent='••••••';if(tileBonusEl)tileBonusEl.textContent='••';if(tileSavEl)tileSavEl.textContent='••••••';if(savTabEl)savTabEl.textContent='•••••• ₽';if(lifeBonEl)lifeBonEl.textContent='••';if(credBalEl)credBalEl.textContent='•••••• ₽';if(decAllEl)decAllEl.textContent='•••• ₽';if(decCafeEl)decCafeEl.textContent='•••• ₽';if(decPeopleEl)decPeopleEl.textContent='•••• ₽'}else{if(heroEl)heroEl.innerHTML='<span class="balance-int">'+intFormatted+'</span><span class="balance-dec">.'+parts[1]+' ₽</span>';if(tileAccEl)tileAccEl.textContent=intFormatted+'.'+parts[1]+' ₽';if(tileBonusEl)tileBonusEl.textContent=String(state.bonus);if(tileSavEl)tileSavEl.textContent=formatSpacedInt(state.savings)+' ₽';if(savTabEl)savTabEl.textContent=formatAmountShort(state.savings);if(lifeBonEl)lifeBonEl.textContent=String(state.bonus);if(credBalEl)credBalEl.textContent=formatAmountShort(state.balance);if(decAllEl)decAllEl.textContent=formatAmountComma(state.decExpensesTotal);if(decCafeEl)decCafeEl.textContent=formatSpacedInt(state.decExpensesCafe)+' ₽';if(decPeopleEl)decPeopleEl.textContent=formatSpacedInt(state.decExpensesPeople)+' ₽'}var pct=Math.min(100,Math.round((state.savings/Math.max(1,state.savingsGoal))*100));var prog=document.getElementById('savingsTabProgress');if(prog)prog.style.width=pct+'%';var eyeC=document.getElementById('iconEyeClosed');var eyeO=document.getElementById('iconEyeOpen');if(eyeC)eyeC.style.display=state.hidden?'none':'block';if(eyeO)eyeO.style.display=state.hidden?'block':'none';var fInd=document.getElementById('frozenIndicator');var fChip=document.getElementById('frozenChip');if(fInd)fInd.classList.toggle('active',state.frozen);if(fChip)fChip.classList.toggle('visible',state.frozen);renderHomeHistory();renderFullHistory();renderAccountView()}
+function addTransaction(title,subtitle,amount,type,avatar){if(type==='income')state.balance=Math.round((state.balance+amount)*100)/100;else{state.balance=Math.round((state.balance-amount)*100)/100;state.decExpensesTotal=Math.round((state.decExpensesTotal+amount)*100)/100;if(subtitle.toLowerCase().indexOf('сбп')!==-1||subtitle.toLowerCase().indexOf('перевод')!==-1)state.decExpensesPeople=Math.round((state.decExpensesPeople+amount)*100)/100}state.transactions.unshift({id:Date.now(),title:title,subtitle:subtitle,amount:amount,type:type,avatar:avatar||'neutral'});persist();renderAll()}
+function spendMoney(title,subtitle,amount){if(state.frozen){showToast('Карта 4150 заморожена');return false}if(amount>state.dailyLimit){showToast('Превышен лимит ('+formatAmountShort(state.dailyLimit)+')');return false}if(amount>state.balance){showToast('Недостаточно средств');return false}addTransaction(title,subtitle,amount,'expense','neutral');showToast('Списано '+formatAmountShort(amount));return true}
+document.querySelectorAll('[data-close-sheet]').forEach(function(btn){btn.addEventListener('click',function(){closeSheet(btn.dataset.closeSheet)})});
+document.querySelectorAll('.modal-backdrop').forEach(function(backdrop){backdrop.addEventListener('click',function(e){if(e.target===backdrop)backdrop.classList.remove('open')})});
+document.querySelectorAll('.nav-btn').forEach(function(btn){btn.addEventListener('click',function(){var tab=btn.dataset.tab;closeAccountView();['home','savings','lifestyle','payments','credits'].forEach(function(name){var panel=document.getElementById('panel-'+name);if(panel)panel.classList.toggle('active',name===tab)});document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.toggle('active',b.dataset.tab===tab)})})});
+var searchInp=document.getElementById('searchInput');var clearBtn=document.getElementById('clearQueryBtn');if(searchInp)searchInp.addEventListener('input',function(){if(clearBtn)clearBtn.classList.toggle('visible',searchInp.value.length>0);renderHomeHistory()});
+onClick('clearQueryBtn',function(){if(searchInp)searchInp.value='';if(clearBtn)clearBtn.classList.remove('visible');renderHomeHistory()});
+onClick('profileBtn',function(){document.getElementById('infoSheetTitle').textContent='Профиль';document.getElementById('infoSheetBody').innerHTML='<div style="padding:15px;border-radius:18px;background:#232625;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between"><span style="color:rgba(255,255,255,0.55)">Кошелёк</span><span>Кошелёк Грин</span></div><div style="display:flex;justify-content:space-between"><span style="color:rgba(255,255,255,0.55)">Счёт</span><span>•• 8421</span></div><div style="display:flex;justify-content:space-between"><span style="color:rgba(255,255,255,0.55)">Карта</span><span>•• 4150</span></div></div><button id="toggleThemeBtn" type="button" class="action-secondary" style="margin-top:12px">Сменить тему</button>';openSheet('sheetInfo');onClick('toggleThemeBtn',function(){document.body.classList.toggle('light');showToast(document.body.classList.contains('light')?'Светлая тема':'Тёмная тема')})});
+onClick('chatBtn',function(){document.getElementById('infoSheetTitle').textContent='Чат';document.getElementById('infoSheetBody').innerHTML='<div style="padding:15px;border-radius:18px;background:#232625;line-height:1.45">Поддержка Кошелька Грин на связи 24/7.</div><button id="chatSendPingBtn" type="button" class="action-primary">Написать сообщение</button>';openSheet('sheetInfo');onClick('chatSendPingBtn',function(){closeSheet('sheetInfo');showToast('Сообщение отправлено')})});
+onClick('emblemBtn',function(){showToast('Кошелёк Грин')});
+function toggleHideSums(){state.hidden=!state.hidden;persist();renderAll()}
+onClick('toggleEyeBtn',toggleHideSums);onClick('accEyeBtn',toggleHideSums);
+onClick('balanceBtn',function(){showToast('Баланс обновляется автоматически')});
+onClick('moreMenuBtn',function(){openSheet('sheetBalanceEdit')});
+onClick('accBalanceBtn',function(){openSheet('sheetBalanceEdit')});
+onClick('saveBalanceEditBtn',function(){var bVal=parseFloat(document.getElementById('editBalanceInput').value);var pVal=parseInt(document.getElementById('editBonusInput').value,10);if(!isNaN(bVal))state.balance=Math.round(bVal*100)/100;if(!isNaN(pVal)&&pVal>=0)state.bonus=pVal;persist();renderAll();closeSheet('sheetBalanceEdit');showToast('Сохранено')});
+onClick('editToAddTxBtn',function(){closeSheet('sheetBalanceEdit');openAddTxSheet()});
+onClick('resetStateBtn',function(){state=cloneDefaultState();persist();renderAll();closeSheet('sheetBalanceEdit');showToast('Данные восстановлены')});
+onClick('qrStackBtn',function(){openSheet('sheetQr')});
+onClick('payQrDemoBtn',function(){if(spendMoney('Оплата по QR','Сегодня • Покупка по QR',450))closeSheet('sheetQr')});
+function syncFreezeUI(){var btn=document.getElementById('freezeToggleBtn');var knob=document.getElementById('freezeKnob');if(btn)btn.style.background=state.frozen?'#21A038':'rgba(255,255,255,0.16)';if(knob)knob.style.transform=state.frozen?'translateX(21px)':'translateX(0)'}
+function openSecuritySheet(){var rng=document.getElementById('limitRangeInput');var lbl=document.getElementById('limitValText');if(rng)rng.value=state.dailyLimit;if(lbl)lbl.textContent=formatAmountShort(state.dailyLimit);syncFreezeUI();openSheet('sheetSecurity')}
+onClick('shieldStackBtn',openSecuritySheet);onClick('accConfigureTile',openSecuritySheet);onClick('accMirPillBtn',openSecuritySheet);onClick('accOtherSettingsBtn',openSecuritySheet);
+onClick('freezeToggleBtn',function(){state.frozen=!state.frozen;syncFreezeUI()});
+var limitRng=document.getElementById('limitRangeInput');if(limitRng)limitRng.addEventListener('input',function(){var lbl=document.getElementById('limitValText');if(lbl)lbl.textContent=formatAmountShort(Number(limitRng.value))});
+onClick('saveSecurityBtn',function(){if(limitRng)state.dailyLimit=Number(limitRng.value);persist();renderAll();closeSheet('sheetSecurity');showToast('Лимит сохранён')});
+onClick('openAccountScreenTile',openAccountView);onClick('openAccountFromCreditsBtn',openAccountView);onClick('accBackBtn',closeAccountView);
+onClick('accPlusPillBtn',openAddTxSheet);onClick('accTopUpTile',openAddTxSheet);
+onClick('accTransferTile',function(){openTransfer('','')});
+onClick('accPayPillBtn',function(){openSheet('sheetQr')});
+onClick('accTariffBtn',function(){document.getElementById('infoSheetTitle').textContent='Условия тарифа';document.getElementById('infoSheetBody').innerHTML='<div style="padding:15px;border-radius:18px;background:#232625;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between"><span style="color:rgba(255,255,255,0.6)">Обслуживание</span><span style="color:#2D8A46">0 ₽</span></div><div style="display:flex;justify-content:space-between"><span style="color:rgba(255,255,255,0.6)">Дневной лимит</span><span>'+formatAmountShort(state.dailyLimit)+'</span></div></div>';openSheet('sheetInfo')});
+onClick('accShareBtn',function(){copyText('Совместный счёт •• 8421','Ссылка скопирована')});
+onClick('accRequisitesRowBtn',function(){copyText('40817810238119328421','Номер счёта скопирован')});
+onClick('accExpensesBtn',openExpensesSheet);
+onClick('accHistoryArrowBtn',function(){currentFilter='all';var s=document.getElementById('modalHistorySearch');if(s)s.value='';renderFullHistory();openSheet('sheetFullHistory')});
+onClick('accStatementsRow',function(){showToast('Выписка сформирована')});
+onClick('accNotifRow',function(){state.notifications=!state.notifications;persist();renderAccountView();showToast(state.notifications?'Уведомления включены':'Уведомления выключены')});
+onClick('accPriorityRow',function(){state.priority=!state.priority;persist();renderAccountView();showToast(state.priority?'Счёт •• 8421 приоритетный':'Приоритет снят')});
+onClick('accCloseRow',function(){document.getElementById('infoSheetTitle').textContent='Закрытие счёта';document.getElementById('infoSheetBody').innerHTML='<div style="padding:15px;border-radius:18px;background:#232625;line-height:1.45">Счёт •• 8421 и карта •• 4150 активны. Остаток: '+formatAmountComma(state.balance)+'.</div>';openSheet('sheetInfo')});
+function openBonusSheet(){var av=document.getElementById('bonusAvailText');var inp=document.getElementById('bonusAmountInput');if(av)av.textContent=String(state.bonus);if(inp)inp.value=state.bonus>0?String(state.bonus):'';openSheet('sheetBonus')}
+onClick('openBonusTile',openBonusSheet);onClick('lifestyleExchangeBtn',openBonusSheet);
+onClick('exchangeBonusBtn',function(){var pts=parseInt(document.getElementById('bonusAmountInput').value,10);if(isNaN(pts)||pts<=0||pts>state.bonus){showToast('Недостаточно бонусов');return}state.bonus-=pts;addTransaction('Обмен бонусов (1:1)','Сегодня • Бонусный счёт',pts,'income','neutral');closeSheet('sheetBonus');showToast('Зачислено +'+formatAmountShort(pts))});
+function openSavingsSheet(){var sumEl=document.getElementById('savingsSheetSum');var barEl=document.getElementById('savingsSheetBar');var inpEl=document.getElementById('savingsSumInput');if(sumEl)sumEl.textContent=formatAmountShort(state.savings);if(barEl)barEl.style.width=Math.min(100,Math.round((state.savings/Math.max(1,state.savingsGoal))*100))+'%';if(inpEl)inpEl.value='';openSheet('sheetSavings')}
+onClick('openSavingsTile',openSavingsSheet);onClick('savingsTabAddBtn',openSavingsSheet);onClick('savingsTabTakeBtn',openSavingsSheet);
+onClick('savingsDepositBtn',function(){var val=parseFloat(document.getElementById('savingsSumInput').value);if(isNaN(val)||val<=0){showToast('Введите сумму');return}if(spendMoney('Пополнение Копилки','Сегодня • Накопления',val)){state.savings=Math.round((state.savings+val)*100)/100;persist();renderAll();closeSheet('sheetSavings')}});
+onClick('savingsWithdrawBtn',function(){var val=parseFloat(document.getElementById('savingsSumInput').value);if(isNaN(val)||val<=0||val>state.savings){showToast('Недостаточно средств в Копилке');return}state.savings=Math.round((state.savings-val)*100)/100;addTransaction('Перевод из Копилки','Сегодня • Накопления',val,'income','arrow-down');closeSheet('sheetSavings');showToast('Переведено +'+formatAmountShort(val))});
+onClick('toggleHistoryCollapseBtn',function(){state.historyCollapsed=!state.historyCollapsed;persist();renderHomeHistory()});
+onClick('openAllHistoryBtn',function(){currentFilter='all';var s=document.getElementById('modalHistorySearch');if(s)s.value='';renderFullHistory();openSheet('sheetFullHistory')});
+var modalSearch=document.getElementById('modalHistorySearch');if(modalSearch)modalSearch.addEventListener('input',renderFullHistory);
+document.querySelectorAll('.filter-mode-btn').forEach(function(btn){btn.addEventListener('click',function(){currentFilter=btn.dataset.filter;renderFullHistory()})});
+function setOpTypeButtons(mode){currentOpType=mode;var incB=document.getElementById('opTypeIncomeBtn');var expB=document.getElementById('opTypeExpenseBtn');if(incB){incB.className=mode==='income'?'action-primary':'action-secondary';incB.style.padding='10px'}if(expB){expB.className=mode==='expense'?'action-primary':'action-secondary';expB.style.padding='10px'}}
+function openAddTxSheet(){var t=document.getElementById('txTitleInput');var s=document.getElementById('txSubInput');var a=document.getElementById('txSumInput');if(t)t.value='';if(s)s.value='';if(a)a.value='';setOpTypeButtons('income');openSheet('sheetAddTx')}
+onClick('openAddTxSheetBtn',openAddTxSheet);
+onClick('opTypeIncomeBtn',function(){setOpTypeButtons('income')});
+onClick('opTypeExpenseBtn',function(){setOpTypeButtons('expense')});
+onClick('createTxSubmitBtn',function(){var title=document.getElementById('txTitleInput').value.trim();var sub=document.getElementById('txSubInput').value.trim()||'Сегодня • Операция';var sum=parseFloat(document.getElementById('txSumInput').value);if(!title){showToast('Введите название');return}if(!isFinite(sum)||sum<=0){showToast('Введите корректную сумму');return}if(currentOpType==='expense'){if(!spendMoney(title,sub,sum))return}else addTransaction(title,sub,sum,'income','neutral');closeSheet('sheetAddTx');showToast('Операция добавлена')});
+function openTransfer(recipient,comment){var r=document.getElementById('transferRecipientInput');var c=document.getElementById('transferCommentInput');var a=document.getElementById('transferAmountInput');if(r)r.value=recipient||'';if(c)c.value=comment||'Перевод по СБП';if(a)a.value='';openSheet('sheetTransfer')}
+onClick('openTransferSheetBtn',function(){openTransfer('','')});
+document.querySelectorAll('.quick-recipient-btn').forEach(function(btn){btn.addEventListener('click',function(){openTransfer(btn.dataset.recipient||'','Перевод по СБП')})});
+document.querySelectorAll('.preset-contact-btn').forEach(function(btn){btn.addEventListener('click',function(){var r=document.getElementById('transferRecipientInput');if(r)r.value=btn.dataset.preset||''})});
+onClick('submitTransferBtn',function(){var rec=document.getElementById('transferRecipientInput').value.trim();var com=document.getElementById('transferCommentInput').value.trim()||'Перевод по СБП';var sum=parseFloat(document.getElementById('transferAmountInput').value);if(!rec){showToast('Укажите получателя');return}if(!isFinite(sum)||sum<=0){showToast('Введите корректную сумму');return}if(!spendMoney(rec,'Сегодня • '+com,sum))return;closeSheet('sheetTransfer');showToast('Перевод выполнен')});
+onClick('ownAccountTileBtn',function(){openTransfer('Свой счёт •• 8421','Между своими счетами')});
+onClick('abroadTransferTileBtn',function(){openTransfer('','Перевод за рубеж')});
+document.querySelectorAll('.quick-pay-row').forEach(function(btn){btn.addEventListener('click',function(){var title=btn.dataset.payTitle||'Платёж';var sub=btn.dataset.paySub||'';var sum=parseFloat(btn.dataset.paySum||'0');if(sum>0){if(spendMoney(title,'Сегодня • '+sub,sum))showToast('Платёж выполнен')}})});
+document.querySelectorAll('.service-tile-trigger').forEach(function(btn){btn.addEventListener('click',function(){showToast(btn.dataset.service+' — скоро')})});
+function openExpensesSheet(){document.getElementById('infoSheetTitle').textContent='Расходы в декабре';document.getElementById('infoSheetBody').innerHTML='<div style="padding:15px;border-radius:18px;background:#232625;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between"><span style="color:rgba(255,255,255,0.6)">Всего</span><span>'+formatAmountComma(state.decExpensesTotal)+'</span></div><div style="display:flex;justify-content:space-between"><span style="color:rgba(255,255,255,0.6)">Кафе и рестораны</span><span>'+formatAmountShort(state.decExpensesCafe)+'</span></div><div style="display:flex;justify-content:space-between"><span style="color:rgba(255,255,255,0.6)">Переводы людям</span><span>'+formatAmountShort(state.decExpensesPeople)+'</span></div><div style="display:flex;justify-content:space-between"><span style="color:rgba(255,255,255,0.6)">Маркетплейсы</span><span>'+formatAmountShort(state.decExpensesMarket)+'</span></div></div>';openSheet('sheetInfo')}
+onClick('openExpensesBreakdownBtn',openExpensesSheet);
+document.querySelectorAll('.expense-detail-trigger').forEach(function(btn){btn.addEventListener('click',openExpensesSheet)});
+document.querySelectorAll('.modal-sheet').forEach(function(sheet){var startY=0,currentY=0,dragging=false;var backdrop=sheet.closest('.modal-backdrop');sheet.addEventListener('touchstart',function(e){if(sheet.scrollTop>0)return;startY=e.touches[0].clientY;dragging=true;sheet.style.transition='none'},{passive:true});sheet.addEventListener('touchmove',function(e){if(!dragging)return;currentY=e.touches[0].clientY-startY;if(currentY>0)sheet.style.transform='translateY('+currentY+'px)'},{passive:true});sheet.addEventListener('touchend',function(){if(!dragging)return;dragging=false;sheet.style.transition='';if(currentY>110){backdrop.classList.remove('open');sheet.style.transform=''}else sheet.style.transform='';currentY=0})});
+(function(){var page=document.getElementById('accountPage');if(!page)return;var startX=0,startY=0,tracking=false;page.addEventListener('touchstart',function(e){if(e.touches[0].clientX>28)return;startX=e.touches[0].clientX;startY=e.touches[0].clientY;tracking=true},{passive:true});page.addEventListener('touchend',function(e){if(!tracking)return;tracking=false;var dx=e.changedTouches[0].clientX-startX;var dy=Math.abs(e.changedTouches[0].clientY-startY);if(dx>70&&dy<60)closeAccountView()},{passive:true})})();
+renderAll();
+});
+</script>
+</body>
+</html>
